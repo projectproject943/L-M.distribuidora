@@ -357,6 +357,11 @@ footer{ background:var(--navy-deep); border-top:1px solid rgba(240,182,40,.2); c
 .alta-form label[hidden]{ display:none; }
 .alta-error{ color:#ffb3a8; font-size:.9rem; min-height:1.2em; margin:14px 0 4px; text-align:center; }
 .alta-enviar{ display:block; width:100%; max-width:360px; margin:6px auto 0; border:none; cursor:pointer; font-size:1rem; }
+
+.alta-ubic{ display:flex; flex-direction:column; gap:8px; }
+.alta-ubic-tit{ font:600 .86rem 'Inter',system-ui,sans-serif; color:#dfe4f3; }
+.alta-ubic-btn{ align-self:flex-start; background:transparent; color:var(--gold); border:1px solid var(--gold); border-radius:999px; padding:10px 18px; font:700 .9rem 'Inter',system-ui,sans-serif; cursor:pointer; }
+.alta-ubic small{ color:#9aa6c9; font-size:.8rem; }
 .alta-nota{ text-align:center; color:#9aa6c9; font-size:.82rem; margin-top:12px; }
 
 /* ---------- HOW IT WORKS ---------- */
@@ -902,15 +907,23 @@ footer{ background:var(--navy-deep); border-top:1px solid rgba(240,182,40,.2); c
         </div>
         <form class="alta-form" id="alta-form" novalidate>
           <div class="alta-grid">
-            <label>Nombre del comercio *<input name="comercio" required autocomplete="organization"></label>
-            <label>Nombre y apellido del titular o encargado *<input name="titular" required autocomplete="name"></label>
-            <label>CUIT<input name="cuit" inputmode="numeric" placeholder="Ej: 20-12345678-9"></label>
-            <label>Tipo de comercio *<select name="tipo" required><option value="">Elegí una opción</option><option>Kiosco</option><option>Almacén</option><option>Autoservicio / Supermercado</option><option>Maxikiosco</option><option>Otro</option></select></label>
-            <label class="full">Dirección (calle y número) *<input name="direccion" required autocomplete="street-address"></label>
+            <label>Nombre de fantasía (nombre del comercio) *<input name="fantasia" required autocomplete="organization" placeholder="Ej: Kiosco El Sol"></label>
+            <label>Razón social *<input name="razon" required placeholder="Nombre que figura en AFIP"></label>
+            <label>CUIT o DNI *<input name="cuit" required inputmode="numeric" placeholder="Ej: 20-12345678-9"></label>
+            <label>Condición frente al IVA *<select name="iva" required><option value="">Elegí una opción</option><option>Consumidor final</option><option>Monotributo</option><option>Responsable inscripto</option><option>S.A.S.</option></select></label>
+            <label>Tipo de negocio *<select name="tipo" required><option value="">Elegí una opción</option><option>Almacén</option><option>Kiosco</option><option>Maxikiosco</option><option>Autoservicio</option><option>Kiosco de estación de servicio</option><option>Dietética</option><option>Otro</option></select></label>
+            <label>Teléfono / WhatsApp *<input name="telefono" required inputmode="tel" autocomplete="tel" placeholder="Ej: 3764 123456"></label>
+            <label class="full">Correo electrónico *<input name="mail" type="email" required inputmode="email" autocomplete="email" placeholder="Ej: nombre@gmail.com"></label>
             <label>Localidad *<select name="localidad" id="alta-localidad" required><option value="">Elegí tu localidad</option></select></label>
             <label id="alta-otra-wrap" hidden>¿Cuál?<input name="otra" id="alta-otra"></label>
-            <label>Teléfono / WhatsApp *<input name="telefono" required inputmode="tel" autocomplete="tel" placeholder="Ej: 3764 123456"></label>
-            <label>Correo electrónico *<input name="mail" type="email" required inputmode="email" autocomplete="email" placeholder="Ej: nombre@gmail.com"></label>
+            <label>Dirección (calle y número) *<input name="direccion" required autocomplete="street-address"></label>
+            <div class="full alta-ubic">
+              <span class="alta-ubic-tit">Ubicación del comercio</span>
+              <button type="button" class="alta-ubic-btn" id="alta-ubic-btn">📍 Usar mi ubicación actual</button>
+              <input name="ubicacion" id="alta-ubic" placeholder="O pegá el link de Google Maps">
+              <small>Si estás en el comercio, tocá el botón y se completa solo.</small>
+            </div>
+            <label>Nombre de contacto<input name="contacto" autocomplete="name" placeholder="Quién atiende"></label>
             <label>Mejor horario para visitarte<select name="horario"><option value="">Sin preferencia</option><option>Mañana</option><option>Siesta / mediodía</option><option>Tarde</option></select></label>
             <label class="full">Comentarios<textarea name="comentarios" rows="3" placeholder="Algo que quieras contarnos"></textarea></label>
           </div>
@@ -1968,14 +1981,24 @@ window.addEventListener('load', function(){
     var v=function(n){ var c=form.elements[n]; return c? c.value.trim():''; };
     var loc = sel.value==='otra' ? v('otra')+' (fuera de la lista)' : sel.value;
     var lineas=['Hola L&M, quiero darme de alta como cliente.','',
-      '*Comercio:* '+v('comercio'),'*Titular / encargado:* '+v('titular'),
-      v('cuit')?'*CUIT:* '+v('cuit'):'', '*Tipo de comercio:* '+v('tipo'),
-      '*Dirección:* '+v('direccion'),'*Localidad:* '+loc,'*Teléfono:* '+v('telefono'),
-      '*Correo:* '+v('mail'), v('horario')?'*Horario para visitar:* '+v('horario'):'',
+      '*C.U.I.T / D.N.I:* '+v('cuit'),'*Razón social:* '+v('razon'),'*Nombre de fantasía:* '+v('fantasia'),
+      '*Teléfono:* '+v('telefono'),'*Correo:* '+v('mail'),'*Condición IVA:* '+v('iva'),'*Tipo de negocio:* '+v('tipo'),
+      '*Localidad:* '+loc,'*Dirección:* '+v('direccion'),
+      v('ubicacion')?'*Ubicación:* '+v('ubicacion'):'',
+      v('contacto')?'*Contacto:* '+v('contacto'):'', v('horario')?'*Horario para visitar:* '+v('horario'):'',
       v('comentarios')?'*Comentarios:* '+v('comentarios'):''].filter(function(x,i){ return x!=='' || i===1; });
     window.open('https://wa.me/'+NUMERO+'?text='+encodeURIComponent(lineas.join('\n')),'_blank','noopener');
   });
   form.querySelectorAll('input,select,textarea').forEach(function(c){ c.addEventListener('input',function(){ c.classList.remove('invalido'); }); });
+  var ub=document.getElementById('alta-ubic-btn'), ui=document.getElementById('alta-ubic');
+  ub.addEventListener('click',function(){
+    if(!navigator.geolocation){ ub.textContent='Tu teléfono no permite compartir la ubicación'; return; }
+    ub.textContent='Buscando ubicación…';
+    navigator.geolocation.getCurrentPosition(function(pos){
+      ui.value='https://maps.google.com/?q='+pos.coords.latitude.toFixed(6)+','+pos.coords.longitude.toFixed(6);
+      ub.textContent='✓ Ubicación cargada';
+    },function(){ ub.textContent='No se pudo obtener. Pegá el link de Google Maps'; },{enableHighAccuracy:true,timeout:15000});
+  });
 })();
 </script>
 </body>
