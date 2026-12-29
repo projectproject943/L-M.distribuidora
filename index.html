@@ -910,7 +910,7 @@ footer{ background:var(--navy-deep); border-top:1px solid rgba(240,182,40,.2); c
             <label>Localidad *<select name="localidad" id="alta-localidad" required><option value="">Elegí tu localidad</option></select></label>
             <label id="alta-otra-wrap" hidden>¿Cuál?<input name="otra" id="alta-otra"></label>
             <label>Teléfono / WhatsApp *<input name="telefono" required inputmode="tel" autocomplete="tel" placeholder="Ej: 3764 123456"></label>
-            <label>Mail<input name="mail" type="email" inputmode="email" autocomplete="email"></label>
+            <label>Correo electrónico *<input name="mail" type="email" required inputmode="email" autocomplete="email" placeholder="Ej: nombre@gmail.com"></label>
             <label>Mejor horario para visitarte<select name="horario"><option value="">Sin preferencia</option><option>Mañana</option><option>Siesta / mediodía</option><option>Tarde</option></select></label>
             <label class="full">Comentarios<textarea name="comentarios" rows="3" placeholder="Algo que quieras contarnos"></textarea></label>
           </div>
@@ -1964,13 +1964,14 @@ window.addEventListener('load', function(){
     var faltan=[]; form.querySelectorAll('[required]').forEach(function(c){ var ok=c.value.trim()!==''; c.classList.toggle('invalido',!ok); if(!ok) faltan.push(c); });
     if(sel.value==='otra' && !document.getElementById('alta-otra').value.trim()){ faltan.push(document.getElementById('alta-otra')); document.getElementById('alta-otra').classList.add('invalido'); }
     if(faltan.length){ err.textContent='Completá los campos marcados con * para poder enviar.'; faltan[0].focus(); return; }
+    var m=form.elements['mail']; if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim())){ m.classList.add('invalido'); err.textContent='Revisá el correo electrónico: parece que no está bien escrito.'; m.focus(); return; }
     var v=function(n){ var c=form.elements[n]; return c? c.value.trim():''; };
     var loc = sel.value==='otra' ? v('otra')+' (fuera de la lista)' : sel.value;
     var lineas=['Hola L&M, quiero darme de alta como cliente.','',
       '*Comercio:* '+v('comercio'),'*Titular / encargado:* '+v('titular'),
       v('cuit')?'*CUIT:* '+v('cuit'):'', '*Tipo de comercio:* '+v('tipo'),
       '*Dirección:* '+v('direccion'),'*Localidad:* '+loc,'*Teléfono:* '+v('telefono'),
-      v('mail')?'*Mail:* '+v('mail'):'', v('horario')?'*Horario para visitar:* '+v('horario'):'',
+      '*Correo:* '+v('mail'), v('horario')?'*Horario para visitar:* '+v('horario'):'',
       v('comentarios')?'*Comentarios:* '+v('comentarios'):''].filter(function(x,i){ return x!=='' || i===1; });
     window.open('https://wa.me/'+NUMERO+'?text='+encodeURIComponent(lineas.join('\n')),'_blank','noopener');
   });
