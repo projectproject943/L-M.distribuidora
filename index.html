@@ -1020,7 +1020,7 @@ footer{ background:var(--navy-deep); border-top:1px solid rgba(240,182,40,.2); c
    */
   function rutaAbsoluta(ruta) {
     if (!ruta) return "";
-    if (/^(https?:)?\/\//.test(ruta)) return ruta;
+    if (/^(https?:)?\/\//.test(ruta) || /^(data|blob):/.test(ruta)) return ruta;
     // Versión local/estática: siempre relativa a la carpeta del archivo,
     // sin importar si el JSON trae la barra inicial o no.
     var rel = ruta.charAt(0) === "/" ? ruta.slice(1) : ruta;
