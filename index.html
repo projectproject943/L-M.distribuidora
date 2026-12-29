@@ -1023,7 +1023,10 @@ footer{ background:var(--navy-deep); border-top:1px solid rgba(240,182,40,.2); c
     if (/^(https?:)?\/\//.test(ruta)) return ruta;
     // Versión local/estática: siempre relativa a la carpeta del archivo,
     // sin importar si el JSON trae la barra inicial o no.
-    return ruta.charAt(0) === "/" ? ruta.slice(1) : ruta;
+    var rel = ruta.charAt(0) === "/" ? ruta.slice(1) : ruta;
+    // En el sitio publicado las rutas cambian (/marca/oreo), asi que las
+    // fotos se piden siempre desde la raiz del dominio.
+    return /^https?:$/.test(location.protocol) ? "/" + rel : rel;
   }
 
   /**
