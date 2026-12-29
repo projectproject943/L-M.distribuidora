@@ -339,6 +339,26 @@ footer{ background:var(--navy-deep); border-top:1px solid rgba(240,182,40,.2); c
 
 
 
+
+/* ---------- ALTA DE CLIENTES ---------- */
+.alta{ background:linear-gradient(180deg,#0a1c47,#0f2657); color:#fff; }
+.alta .section-head h2{ color:#fff; }
+.alta .section-head .eyebrow{ color:var(--gold); }
+.alta .section-head p{ color:#c9d0e6; }
+.alta-form{ max-width:760px; margin:0 auto; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.14); border-radius:16px; padding:28px 24px; }
+.alta-grid{ display:grid; grid-template-columns:1fr; gap:16px; }
+@media(min-width:700px){ .alta-grid{ grid-template-columns:1fr 1fr; } .alta-grid .full{ grid-column:1 / -1; } }
+.alta-form label{ display:flex; flex-direction:column; gap:7px; font:600 .86rem 'Inter',system-ui,sans-serif; color:#dfe4f3; }
+.alta-form input,.alta-form select,.alta-form textarea{ font:400 1rem 'Inter',system-ui,sans-serif; color:#fff; background:#0b1735; border:1px solid #2c3d6b; border-radius:10px; padding:12px 14px; outline:none; width:100%; -webkit-appearance:none; appearance:none; }
+.alta-form select{ background-image:linear-gradient(45deg,transparent 50%,#f0b628 50%),linear-gradient(135deg,#f0b628 50%,transparent 50%); background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%; background-size:6px 6px; background-repeat:no-repeat; padding-right:36px; }
+.alta-form input::placeholder,.alta-form textarea::placeholder{ color:#7584ad; }
+.alta-form input:focus,.alta-form select:focus,.alta-form textarea:focus{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(240,182,40,.2); }
+.alta-form .invalido{ border-color:#ff7a6b; }
+.alta-form label[hidden]{ display:none; }
+.alta-error{ color:#ffb3a8; font-size:.9rem; min-height:1.2em; margin:14px 0 4px; text-align:center; }
+.alta-enviar{ display:block; width:100%; max-width:360px; margin:6px auto 0; border:none; cursor:pointer; font-size:1rem; }
+.alta-nota{ text-align:center; color:#9aa6c9; font-size:.82rem; margin-top:12px; }
+
 /* ---------- HOW IT WORKS ---------- */
 .contacto .section-head{ margin-bottom:0; }
 .contacto-nota{ font-size:.88rem; font-style:italic; }
@@ -665,6 +685,7 @@ footer{ background:var(--navy-deep); border-top:1px solid rgba(240,182,40,.2); c
           <a href="#como-funciona">Cómo trabajamos</a>
           <a href="#catalogo">Catálogo</a>
           <a href="#retiro">Envíos y ubicación</a>
+          <a href="#alta">Ser cliente</a>
           <a href="#contacto">Contacto</a>
         </nav>
         <a class="btn-wsp-mini" href="#catalogo">Ver catálogo</a>
@@ -871,6 +892,35 @@ footer{ background:var(--navy-deep); border-top:1px solid rgba(240,182,40,.2); c
       </div>
     </section>
 
+    <!-- ===== Alta de clientes: el formulario arma un mensaje y abre WhatsApp ===== -->
+    <section class="alta" id="alta">
+      <div class="section">
+        <div class="section-head">
+          <div class="eyebrow">Quiero ser cliente</div>
+          <h2>Sumá tu comercio a L&amp;M</h2>
+          <p>Completá tus datos y envialos por WhatsApp. Con tu localidad vemos qué zona te corresponde y coordinamos la visita.</p>
+        </div>
+        <form class="alta-form" id="alta-form" novalidate>
+          <div class="alta-grid">
+            <label>Nombre del comercio *<input name="comercio" required autocomplete="organization"></label>
+            <label>Nombre y apellido del titular o encargado *<input name="titular" required autocomplete="name"></label>
+            <label>CUIT<input name="cuit" inputmode="numeric" placeholder="Ej: 20-12345678-9"></label>
+            <label>Tipo de comercio *<select name="tipo" required><option value="">Elegí una opción</option><option>Kiosco</option><option>Almacén</option><option>Autoservicio / Supermercado</option><option>Maxikiosco</option><option>Otro</option></select></label>
+            <label class="full">Dirección (calle y número) *<input name="direccion" required autocomplete="street-address"></label>
+            <label>Localidad *<select name="localidad" id="alta-localidad" required><option value="">Elegí tu localidad</option></select></label>
+            <label id="alta-otra-wrap" hidden>¿Cuál?<input name="otra" id="alta-otra"></label>
+            <label>Teléfono / WhatsApp *<input name="telefono" required inputmode="tel" autocomplete="tel" placeholder="Ej: 3764 123456"></label>
+            <label>Mail<input name="mail" type="email" inputmode="email" autocomplete="email"></label>
+            <label>Mejor horario para visitarte<select name="horario"><option value="">Sin preferencia</option><option>Mañana</option><option>Siesta / mediodía</option><option>Tarde</option></select></label>
+            <label class="full">Comentarios<textarea name="comentarios" rows="3" placeholder="Algo que quieras contarnos"></textarea></label>
+          </div>
+          <p class="alta-error" id="alta-error" role="alert"></p>
+          <button type="submit" class="btn btn-gold alta-enviar">Enviar por WhatsApp</button>
+          <p class="alta-nota">Al tocar el botón se abre WhatsApp con tus datos ya escritos. Solo tenés que darle a enviar.</p>
+        </form>
+      </div>
+    </section>
+
     <!-- ===== Contacto: solo consultas y reclamos (no pedidos) ===== -->
     <section class="how contacto" id="contacto">
       <div class="section">
@@ -909,6 +959,7 @@ footer{ background:var(--navy-deep); border-top:1px solid rgba(240,182,40,.2); c
           <a href="#como-funciona">Cómo trabajamos</a>
           <a href="#catalogo">Catálogo</a>
           <a href="#retiro">Envíos y ubicación</a>
+          <a href="#alta">Ser cliente</a>
           <a href="#contacto">Contacto</a>
         </div>
         <p class="footer-fine">
@@ -1892,5 +1943,39 @@ window.addEventListener('load', function(){
   });
 });
 </script>
-  </body>
+  <script>
+/* Alta de clientes: arma el mensaje con los datos y abre WhatsApp. */
+(function(){
+  var form=document.getElementById('alta-form'); if(!form) return;
+  var NUMERO='5493764102679';
+  var sel=document.getElementById('alta-localidad'), otraWrap=document.getElementById('alta-otra-wrap'), err=document.getElementById('alta-error');
+  var grupos={misiones:'Misiones',corrientes:'Corrientes'};
+  Object.keys(grupos).forEach(function(z){
+    var og=document.createElement('optgroup'); og.label=grupos[z];
+    document.querySelectorAll('.zone-chips li[data-zona="'+z+'"]').forEach(function(li){
+      var o=document.createElement('option'); o.value=li.textContent.trim()+' ('+grupos[z]+')'; o.textContent=li.textContent.trim(); og.appendChild(o);
+    });
+    if(og.children.length) sel.appendChild(og);
+  });
+  var otra=document.createElement('option'); otra.value='otra'; otra.textContent='Otra localidad'; sel.appendChild(otra);
+  sel.addEventListener('change',function(){ otraWrap.hidden = sel.value!=='otra'; });
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); err.textContent='';
+    var faltan=[]; form.querySelectorAll('[required]').forEach(function(c){ var ok=c.value.trim()!==''; c.classList.toggle('invalido',!ok); if(!ok) faltan.push(c); });
+    if(sel.value==='otra' && !document.getElementById('alta-otra').value.trim()){ faltan.push(document.getElementById('alta-otra')); document.getElementById('alta-otra').classList.add('invalido'); }
+    if(faltan.length){ err.textContent='Completá los campos marcados con * para poder enviar.'; faltan[0].focus(); return; }
+    var v=function(n){ var c=form.elements[n]; return c? c.value.trim():''; };
+    var loc = sel.value==='otra' ? v('otra')+' (fuera de la lista)' : sel.value;
+    var lineas=['Hola L&M, quiero darme de alta como cliente.','',
+      '*Comercio:* '+v('comercio'),'*Titular / encargado:* '+v('titular'),
+      v('cuit')?'*CUIT:* '+v('cuit'):'', '*Tipo de comercio:* '+v('tipo'),
+      '*Dirección:* '+v('direccion'),'*Localidad:* '+loc,'*Teléfono:* '+v('telefono'),
+      v('mail')?'*Mail:* '+v('mail'):'', v('horario')?'*Horario para visitar:* '+v('horario'):'',
+      v('comentarios')?'*Comentarios:* '+v('comentarios'):''].filter(function(x,i){ return x!=='' || i===1; });
+    window.open('https://wa.me/'+NUMERO+'?text='+encodeURIComponent(lineas.join('\n')),'_blank','noopener');
+  });
+  form.querySelectorAll('input,select,textarea').forEach(function(c){ c.addEventListener('input',function(){ c.classList.remove('invalido'); }); });
+})();
+</script>
+</body>
 </html>
